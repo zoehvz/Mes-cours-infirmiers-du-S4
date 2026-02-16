@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Cours Infirmiers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .login-container h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .login-container p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .main-content {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            background: #2c3e50;
+            color: white;
+            overflow-y: auto;
+            padding: 20px 0;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .search-box {
+            margin: 15px 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .course-category {
+            margin: 15px 0;
+        }
+
+        .category-title {
+            padding: 10px 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            font-weight: 600;
+        }
+
+        .course-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: rgba(255,255,255,0.8);
+            border-left: 3px solid transparent;
+        }
+
+        .course-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: #667eea;
+        }
+
+        .course-item.active {
+            background: rgba(102, 126, 234, 0.2);
+            color: white;
+            border-left-color: #667eea;
+        }
+
+        .course-content {
+            margin-left: 280px;
+            height: 100vh;
+            position: relative;
+        }
+
+        .content-header {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .content-header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+
+        .btn-logout {
+            padding: 10px 20px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-logout:hover {
+            background: #c0392b;
+        }
+
+        .course-frame {
+            width: 100%;
+            height: calc(100vh - 70px);
+            border: none;
+        }
+
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 70px);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .welcome-screen h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-screen p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+
+            .course-content {
+                margin-left: 0;
+            }
+
+            .content-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Form -->
+    <div class="login-container" id="loginContainer">
+        <h1>🩺 Mes Cours Infirmiers</h1>
+        <p>Accédez à vos cours en toute sécurité</p>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" placeholder="Entrez votre mot de passe" required>
+            </div>
+            <button type="submit" class="btn-login">Se connecter</button>
+            <p class="error-message" id="errorMessage">❌ Mot de passe incorrect</p>
+        </form>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>📚 Mes Cours</h2>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Rechercher un cours..." onkeyup="searchCourses()">
+            </div>
+
+            <div id="coursesList"></div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="course-content">
+            <div class="content-header">
+                <h1 id="currentCourseTitle">Mes Cours Infirmiers</h1>
+                <button class="btn-logout" onclick="logout()">Déconnexion</button>
+            </div>
+
+            <div class="welcome-screen" id="welcomeScreen">
+                <h2>👋 Bienvenue !</h2>
+                <p>Sélectionnez un cours dans le menu pour commencer</p>
+            </div>
+
+            <iframe class="course-frame" id="courseFrame" style="display: none;"></iframe>
+        </div>
+    </div>
+
+    <script>
+        const MOT_DE_PASSE = "infirmiere2025";
+
+        const courses = {
+            "pathologies": {
+                title: "🏥 Pathologies",
+                items: [
+                    {name: "Défaillances Digestives", file: "cours/D_U00e9faillances_Digestives.html"},
+                    {name: "Insuffisance Cardiaque", file: "cours/Insuffisance_Cardiaque.html"},
+                    {name: "Déficiences Sensorielles", file: "cours/D_U00e9ficiences_Sensorielles.html"},
+                    {name: "Neurologie - Parkinson, SEP, SLA", file: "cours/Neurologie.html"},
+                    {name: "Gériatrie", file: "cours/G_U00e9riatrie.html"},
+                    {name: "Rhumatismes", file: "cours/Rhumatismes.html"},
+                    {name: "Néphrologie", file: "cours/N_U00e9phrologie.html"},
+                    {name: "L'Escarre", file: "cours/Escarre.html"},
+                    {name: "Pathologies Thyroïdiennes", file: "cours/Pathologies_Thyro_U00efdiennes.html"},
+                    {name: "Diabète", file: "cours/Diab_U00e8te.html"}
+                ]
+            },
+            "urgences": {
+                title: "🚨 Urgences & Soins Critiques",
+                items: [
+                    {name: "Détresse Respiratoire Aiguë", file: "cours/D_U00e9tresse_Respiratoire_Aigu_U00eb.html"},
+                    {name: "Défaillance Hémodynamique", file: "cours/D_U00e9faillance_H_U00e9modynamique.html"},
+                    {name: "Détresse Neurologique", file: "cours/D_U00e9tresse_Neurologique.html"},
+                    {name: "Méthodologie ABCDEF", file: "cours/M_U00e9thodologie_ABCDEF_-_Soins_d_Urgence.html"},
+                    {name: "Service des Urgences", file: "cours/Service_des_Urgences.html"}
+                ]
+            },
+            "ue": {
+                title: "📋 UE & Compétences",
+                items: [
+                    {name: "UE 1.3 - Éthique Soignante", file: "cours/UE_1.3_S4__U2013__U00c9thique_Soignante.html"},
+                    {name: "UE 3.4 - Recherche & Lecture Critique", file: "cours/3.4_Recherche_Bibliographique___Lecture_Critique.html"},
+                    {name: "UE 3.5 - Encadrement", file: "cours/UE_3.5_S4_-_Encadrement_des_professionnels_de_soins.html"},
+                    {name: "UE 4.6 - ETP", file: "cours/4.6_ETP_Complet_-_Apprentissage_Interactif.html"},
+                    {name: "UE 4.4 - Techniques Infirmières", file: "cours/4.4_R_U00e9vision_Techniques_Infirmi_U00e8res_-_SV__SNG__Transfusion.html"}
+                ]
+            }
+        };
+
+        function generateCoursesList() {
+            const container = document.getElementById('coursesList');
+            container.innerHTML = '';
+
+            for (const [key, category] of Object.entries(courses)) {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'course-category';
+
+                const categoryTitle = document.createElement('div');
+                categoryTitle.className = 'category-title';
+                categoryTitle.textContent = category.title;
+                categoryDiv.appendChild(categoryTitle);
+
+                category.items.forEach(course => {
+                    const courseItem = document.createElement('div');
+                    courseItem.className = 'course-item';
+                    courseItem.textContent = course.name;
+                    courseItem.setAttribute('data-name', course.name.toLowerCase());
+                    courseItem.onclick = () => loadCourse(course.name, course.file, courseItem);
+                    categoryDiv.appendChild(courseItem);
+                });
+
+                container.appendChild(categoryDiv);
+            }
+        }
+
+        function loadCourse(name, file, element) {
+            document.querySelectorAll('.course-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+
+            document.getElementById('currentCourseTitle').textContent = name;
+            document.getElementById('welcomeScreen').style.display = 'none';
+            
+            const frame = document.getElementById('courseFrame');
+            frame.style.display = 'block';
+            frame.src = file;
+        }
+
+        function searchCourses() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.course-item');
+            
+            items.forEach(item => {
+                const name = item.getAttribute('data-name');
+                if (name.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            
+            if (password === MOT_DE_PASSE) {
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                sessionStorage.setItem('loggedIn', 'true');
+                generateCoursesList();
+            } else {
+                document.getElementById('errorMessage').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('errorMessage').style.display = 'none';
+                }, 3000);
+            }
+        });
+
+        if (sessionStorage.getItem('loggedIn') === 'true') {
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            generateCoursesList();
+        }
+
+        function logout() {
+            sessionStorage.removeItem('loggedIn');
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'block';
+            document.getElementById('password').value = '';
+            document.getElementById('welcomeScreen').style.display = 'flex';
+            document.getElementById('courseFrame').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
